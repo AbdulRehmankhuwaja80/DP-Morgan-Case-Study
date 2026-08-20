@@ -1,0 +1,15 @@
+# Copy this file to terraform.tfvars and fill in values before terraform apply.
+# Do not commit terraform.tfvars; it may contain secrets and personal IPs.
+
+aws_region      = "us-east-1"
+s3_bucket_name  = "ai-financial-risk-platform-632630731119"
+account_id      = "632630731119"
+vpc_id          = "vpc-03b3458b486ce902c"
+
+rds_password = "CHANGE_ME_TO_A_STRONG_PASSWORD"
+
+# Use your current public IP with /32, for example: ["203.0.113.10/32"]
+rds_allowed_cidr_blocks = ["CHANGE_ME_TO_YOUR_PUBLIC_IP/32"]
+
+# Optional. If set, AWS will send a confirmation email before delivery starts.
+sns_alert_email = ""

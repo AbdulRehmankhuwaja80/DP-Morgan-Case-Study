@@ -1,0 +1,34 @@
+# Secrets - never commit real API keys or credentials
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Large / generated artifacts - regenerate via scripts, don't version-control
+*.joblib
+*.tar.gz
+ml/models/*.json
+!ml/models/.gitkeep
+data/raw/*.csv
+data/processed/*.csv
+!data/.gitkeep
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
+terraform/terraform.tfvars
+terraform/*.zip
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

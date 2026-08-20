@@ -1,0 +1,40 @@
+# Core
+boto3>=1.34
+pandas>=2.0
+
+# numpy PINNED below 2.0: scikit-learn==1.2.2's compiled C extensions
+# (e.g. murmurhash) were built against numpy's 1.x ABI. Installing numpy
+# 2.x alongside sklearn 1.2.2 causes:
+#   ValueError: numpy.dtype size changed, may indicate binary incompatibility
+# at import time. Keep this pin until scikit-learn is upgraded (which would
+# also require updating the SageMaker serving container - see
+# docs/known_issues.md).
+numpy<2
+
+# ML - PINNED to match the SageMaker sagemaker-scikit-learn:1.2-1-cpu-py3
+# serving container. Do not upgrade without also updating the container
+# image, or you will reproduce the pickle-incompatibility incident
+# documented in docs/known_issues.md.
+scikit-learn==1.2.2
+joblib>=1.1,<1.6
+
+# Ingestion
+requests>=2.31
+yfinance>=0.2.40
+python-dotenv>=1.0
+
+# Dashboard
+streamlit>=1.35
+
+# Streaming (local Kafka - see streaming/docker-compose.yml)
+kafka-python>=2.0
+
+# Data Warehouse (RDS + local Spark - see docs/rds_warehouse.md)
+pyspark>=3.5
+psycopg2-binary>=2.9
+
+# Testing
+pytest>=8.0
+
+# IaC (not a Python package - listed here as a reminder; install via
+# https://developer.hashicorp.com/terraform/install)
